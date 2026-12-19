@@ -1,11 +1,11 @@
 class FreerdpKrb5 < Formula
   desc "RDP client (SDL3) with Kerberos and smartcard logon support"
   homepage "https://github.com/lduchosal/FreeRDP"
-  url "https://github.com/lduchosal/FreeRDP/archive/a3208555b77e806f0cfe7da6f5d1bd52bc559d28.tar.gz"
+  url "https://github.com/lduchosal/FreeRDP/archive/091b969b369aeeef7405dc6f8eb676d0c6c328d3.tar.gz"
   version "3.34.3-dev0"
-  sha256 "4779d07986bfc5898e0a7680123227799e44cd44a45cdcaeedcae6978edb3afb"
+  sha256 "4abeffe0de71d6e0eba59f95a655c100cd74d0e599e424e307098a027205d9d9"
   license "Apache-2.0"
-  revision 7
+  revision 8
   head "https://github.com/lduchosal/FreeRDP.git", branch: "macos-kerberos"
 
   depends_on "cmake" => :build
