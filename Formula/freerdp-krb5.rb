@@ -5,7 +5,7 @@ class FreerdpKrb5 < Formula
   version "3.34.3-dev0"
   sha256 "4ec5a435f5212229529b45c31223e3df992f5201aa31590020785e4c6b99052d"
   license "Apache-2.0"
-  revision 1
+  revision 2
   head "https://github.com/lduchosal/FreeRDP.git", branch: "macos-kerberos"
 
   depends_on "cmake" => :build
@@ -32,6 +32,7 @@ class FreerdpKrb5 < Formula
     # WITH_KRB5 defaults to OFF on Apple platforms, which is why the freerdp
     # formula can not do smartcard logon with NLA.
     # CHANNEL_RDPEAR stays off, its tests fail on macOS.
+    # WITH_RDPEUDP enables the experimental UDP transport (/multitransport:udp).
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DCMAKE_INSTALL_NAME_DIR=#{lib}
@@ -45,6 +46,7 @@ class FreerdpKrb5 < Formula
       -DWITH_INTERNAL_MD5=ON
       -DCHANNEL_RDPEAR=OFF
       -DCHANNEL_RDPEWA=ON
+      -DWITH_RDPEUDP=ON
       -DWITH_X11=OFF
       -DWITH_SERVER=OFF
       -DWITH_PLATFORM_SERVER=OFF
